@@ -177,7 +177,7 @@ class IslamicKeyboardService : InputMethodService() {
             val chip = TextView(this).apply {
                 text = label
                 setTextColor(Color.parseColor("#E6EDF3"))
-                textSize = 12sp
+                textSize = 12f
                 gravity = Gravity.CENTER
                 setBackgroundResource(R.drawable.key_bg)
                 setPadding(24, 14, 24, 14)
