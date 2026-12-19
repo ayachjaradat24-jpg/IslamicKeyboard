@@ -2,8 +2,8 @@ package com.ayash.islamickeyboard
 
 import android.content.ClipboardManager
 import android.content.Context
-import android.inputmethodservice.InputMethodService
 import android.graphics.Color
+import android.inputmethodservice.InputMethodService
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
@@ -18,6 +18,7 @@ class IslamicKeyboardService : InputMethodService() {
 
     private var isEnglish = false
     private var isSymbols = false
+    private var currentEditorInfo: EditorInfo? = null
     private var resultsScroll: HorizontalScrollView? = null
     private var resultsContainer: LinearLayout? = null
 
@@ -47,6 +48,11 @@ class IslamicKeyboardService : InputMethodService() {
         "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
         "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ"
     )
+
+    override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
+        super.onStartInputView(info, restarting)
+        currentEditorInfo = info
+    }
 
     override fun onCreateInputView(): View {
         val view = layoutInflater.inflate(R.layout.keyboard_view, null)
@@ -107,7 +113,7 @@ class IslamicKeyboardService : InputMethodService() {
 
         view.findViewById<Button>(R.id.btnEnter).setOnClickListener {
             val ic = currentInputConnection ?: return@setOnClickListener
-            val action = currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION) ?: 0
+            val action = currentEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION) ?: 0
             if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED) {
                 ic.performEditorAction(action)
             } else {
